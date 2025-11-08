@@ -129,3 +129,20 @@ public class EmployeeRegistrationApp extends JFrame {
         String department = (String) departmentCombo.getSelectedItem();
         Date dob = dobChooser.getDate();
     }
+
+    if (fullName.isEmpty() || email.isEmpty() || password.isEmpty() ||
+    dob == null || "Select Department".equals(department)) {
+        JOptionPane.showMessageDialog(this,
+                "Please fill in all fields and select a department.",
+                "Validation Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+    String dobStr = sdf.format(dob);
+
+    String summary = String.format(
+            "Registration Successful!\n\nFull Name: %s\nEmail: %s\nPassword: ******\nDepartment: %s\nDate of Birth: %s",
+            fullName, email, department, dobStr
+    );
