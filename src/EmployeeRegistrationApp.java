@@ -64,7 +64,7 @@ public class EmployeeRegistrationApp extends JFrame {
         formPanel.add(passwordField);
 
         formPanel.add(new JLabel("Department:"));
-        departmentCombo = new JComboBox<>(new String[]{
+        departmentCombo = new JComboBox<>(new String[] {
                 "Select Department", "IT", "Finance", "HR", "Marketing"
         });
         formPanel.add(departmentCombo);
@@ -128,21 +128,34 @@ public class EmployeeRegistrationApp extends JFrame {
         String password = new String(passwordField.getPassword());
         String department = (String) departmentCombo.getSelectedItem();
         Date dob = dobChooser.getDate();
+
+        if (fullName.isEmpty() || email.isEmpty() || password.isEmpty() ||
+                dob == null || "Select Department".equals(department)) {
+            JOptionPane.showMessageDialog(this,
+                    "Please fill in all fields and select a department.",
+                    "Validation Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+        String dobStr = sdf.format(dob);
+
+        String summary = String.format(
+                "Registration Successful!\n\nFull Name: %s\nEmail: %s\nPassword: ******\nDepartment: %s\nDate of Birth: %s",
+                fullName, email, department, dobStr
+        );
+
+        JOptionPane.showMessageDialog(this, summary,
+                "Employee Summary", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    if (fullName.isEmpty() || email.isEmpty() || password.isEmpty() ||
-    dob == null || "Select Department".equals(department)) {
-        JOptionPane.showMessageDialog(this,
-                "Please fill in all fields and select a department.",
-                "Validation Error",
-                JOptionPane.ERROR_MESSAGE);
-        return;
+    private void clearForm() {
+        fullNameField.setText("");
+        emailField.setText("");
+        passwordField.setText("");
+        departmentCombo.setSelectedIndex(0);
+        dobChooser.setDate(null);
     }
 
-    SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
-    String dobStr = sdf.format(dob);
-
-    String summary = String.format(
-            "Registration Successful!\n\nFull Name: %s\nEmail: %s\nPassword: ******\nDepartment: %s\nDate of Birth: %s",
-            fullName, email, department, dobStr
-    );
+}
