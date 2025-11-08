@@ -94,3 +94,38 @@ public class EmployeeRegistrationApp extends JFrame {
         submitButton.addActionListener(e -> handleSubmit());
         clearButton.addActionListener(e -> clearForm());
     }
+
+    private JTree createOrganizationTree() {
+        DefaultMutableTreeNode root = new DefaultMutableTreeNode("Company");
+
+        DefaultMutableTreeNode itDept = new DefaultMutableTreeNode("IT Department");
+        itDept.add(new DefaultMutableTreeNode("Software Team"));
+        itDept.add(new DefaultMutableTreeNode("Network Team"));
+
+        DefaultMutableTreeNode financeDept = new DefaultMutableTreeNode("Finance Department");
+        financeDept.add(new DefaultMutableTreeNode("Accounts"));
+        financeDept.add(new DefaultMutableTreeNode("Payroll"));
+
+        DefaultMutableTreeNode hrDept = new DefaultMutableTreeNode("HR Department");
+        hrDept.add(new DefaultMutableTreeNode("Recruitment"));
+        hrDept.add(new DefaultMutableTreeNode("Training"));
+
+        DefaultMutableTreeNode marketingDept = new DefaultMutableTreeNode("Marketing Department");
+        marketingDept.add(new DefaultMutableTreeNode("Digital Marketing"));
+        marketingDept.add(new DefaultMutableTreeNode("Sales"));
+
+        root.add(itDept);
+        root.add(financeDept);
+        root.add(hrDept);
+        root.add(marketingDept);
+
+        return new JTree(root);
+    }
+
+    private void handleSubmit() {
+        String fullName = fullNameField.getText().trim();
+        String email = emailField.getText().trim();
+        String password = new String(passwordField.getPassword());
+        String department = (String) departmentCombo.getSelectedItem();
+        Date dob = dobChooser.getDate();
+    }
